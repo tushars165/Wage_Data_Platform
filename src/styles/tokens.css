@@ -1,0 +1,152 @@
+/* Visual language adapted from the Paces admin template: Nunito, soft blue primary, light cards on a cool grey canvas. */
+:root {
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Nunito', system-ui, sans-serif;
+  --radius: 6px;
+  --background: #17181e;
+  --foreground: #aab8c5;
+  --heading: #dfe6ee;
+  --card: #1e1f27;
+  --card-foreground: #aab8c5;
+  --popover: #1e1f27;
+  --popover-foreground: #aab8c5;
+  --primary: #4d8fe0;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgb(77 143 224 / 16%);
+  --secondary: #272832;
+  --secondary-foreground: #aab8c5;
+  --muted: #232430;
+  --muted-foreground: #8391a2;
+  --accent: #272832;
+  --accent-foreground: #dfe6ee;
+  --destructive: #f7577e;
+  --success: #02bc9c;
+  --warning: #f9bf59;
+  --info: #5bc3e1;
+  --violet: #8f86f2;
+  --danger: #f7577e;
+  --border: #293036;
+  --input: #2f3640;
+  --ring: #4d8fe0;
+  --sidebar: #1e1f27;
+  --sidebar-foreground: #aab8c5;
+  --sidebar-accent: rgb(77 143 224 / 14%);
+  --shadow-color: rgb(0 0 0 / 30%);
+  --card-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+  --ink: var(--foreground);
+  --muted-copy: var(--muted-foreground);
+  --line: var(--border);
+  --purple: var(--primary);
+  --purple-dark: #3b7bcb;
+  --surface: var(--card);
+  --canvas: var(--background);
+  --shadow: 0 4px 16px var(--shadow-color);
+}
+
+html.wf-light {
+  --background: #f6f7fb;
+  --foreground: #4c4c5c;
+  --heading: #313a46;
+  --card: #ffffff;
+  --card-foreground: #4c4c5c;
+  --popover: #ffffff;
+  --popover-foreground: #4c4c5c;
+  --primary: #236dc9;
+  --primary-foreground: #ffffff;
+  --primary-soft: #dee9f7;
+  --secondary: #eef2f7;
+  --secondary-foreground: #4c4c5c;
+  --muted: #f6f7fb;
+  --muted-foreground: #8391a2;
+  --accent: #eef2f7;
+  --accent-foreground: #313a46;
+  --destructive: #f7577e;
+  --success: #02bc9c;
+  --warning: #f9bf59;
+  --info: #5bc3e1;
+  --violet: #7b70ef;
+  --danger: #f7577e;
+  --border: #e7e9eb;
+  --input: #dfe3e8;
+  --ring: #236dc9;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #4c4c5c;
+  --sidebar-accent: #dee9f7;
+  --shadow-color: rgb(76 76 92 / 12%);
+  --card-shadow: 0 1px 4px rgb(130 143 163 / 15%);
+  --purple-dark: #1e5dab;
+  --shadow: 0 4px 16px var(--shadow-color);
+}
+
+html, body, #root { min-height: 100%; }
+body { color: var(--foreground); background: var(--background); font-family: var(--font-body); }
+h1, h2, h3, h4, button, input, select, textarea { font-family: var(--font-body); }
+h1, h2, h3 { color: var(--foreground); }
+.brand-mark, .banner-badge, .sample-tag, .date-chip, .context-chip, .online-pill { border-radius: var(--radius); }
+.brand-mark { color: var(--primary-foreground); background: linear-gradient(145deg, var(--ring), var(--primary)); box-shadow: 0 5px 12px color-mix(in oklab, var(--primary) 25%, transparent); font-family: var(--font-display); font-size: 22px; font-weight: 400; }
+.stat-value { font-family: var(--font-display); font-size: 30px; letter-spacing: .015em; }
+.welcome-row h1 { font-size: 30px; }
+.section-heading h2, .panel-heading h2 { font-size: 18px; }
+.section-heading p, .panel-heading p, .muted { font-size: 14px; }
+.stat-label, .detail-row, .detail-row strong, .next-copy, .placeholder-page > p { font-size: 14px; }
+.sidebar-label { font-size: 12px; }
+.nav-link { font-size: 14px; }
+.profile-chip { font-size: 14px; }
+.account-copy strong { font-size: 14px; }
+.account-copy small { font-size: 12px; }
+.login-card h1, .placeholder-page h1 { font-size: 30px; }
+.login-card > .muted { font-size: 14px; }
+.banner-copy strong { font-size: 14px; }
+.banner-copy p { font-size: 13px; }
+.prototype-note, .role-note, .app-footer, .online-pill { font-size: 12px; }
+.foundation-banner { padding: 18px 20px; }
+.panel, .stat-card { padding: 20px; }
+.nav-link, .account-row, .language-control select, .context-chip, .date-chip { border-radius: var(--radius); }
+
+/* Bring existing foundation components onto the reference palette. */
+.sidebar, .topbar, .panel, .stat-card, .date-chip, .context-chip,
+.account-row, .login-card, .placeholder-note, .account-row:hover,
+.language-control select, .icon-button:hover, .app-footer { color: var(--foreground); }
+.sidebar { background: var(--sidebar); border-color: var(--border); }
+.topbar { background: color-mix(in oklab, var(--background) 90%, transparent); border-color: var(--border); }
+.panel, .stat-card, .date-chip, .context-chip, .login-card, .placeholder-note,
+.account-row, .language-control select { background: var(--card); border-color: var(--border); }
+.account-row:hover { background: var(--accent); border-color: var(--ring); }
+.app-shell, .main-column, .content-area, .login-page { background: var(--background); }
+.brand, .profile-chip, .stat-value, .detail-row strong { color: var(--foreground); }
+.sidebar-label, .context-label, .muted, .section-heading p, .panel-heading p,
+.stat-label, .detail-row, .next-copy, .placeholder-page > p,
+.placeholder-note, .app-footer, .prototype-note, .role-note { color: var(--muted-foreground); }
+.side-nav .nav-link { color: var(--muted-foreground); }
+.side-nav .nav-link:hover, .nav-link.active { color: var(--foreground); background: var(--sidebar-accent); }
+.nav-link.active { box-shadow: inset 2px 0 var(--primary); }
+.top-divider, .detail-row, .login-foot { border-color: var(--border); }
+.language-control select { color: var(--foreground); }
+.foundation-banner { background: color-mix(in oklab, var(--primary) 12%, var(--card)); border-color: color-mix(in oklab, var(--primary) 30%, var(--border)); }
+.banner-icon, .next-icon, .account-icon { color: var(--primary); background: var(--secondary); }
+.banner-copy strong, .text-link, .back-link { color: var(--primary); }
+.banner-copy p { color: var(--muted-foreground); }
+.banner-badge, .sample-tag { color: var(--primary); background: var(--secondary); }
+.stat-icon.violet, .stat-icon.blue { color: var(--primary); background: var(--secondary); }
+.stat-icon.green { color: var(--success); background: color-mix(in oklab, var(--success) 14%, var(--card)); }
+.stat-icon.amber { color: var(--warning); background: color-mix(in oklab, var(--warning) 14%, var(--card)); }
+.avatar { color: var(--primary); background: var(--secondary); }
+.date-chip, .context-chip, .online-pill { color: var(--muted-foreground); }
+.placeholder-art { background: var(--secondary); color: var(--primary); }
+.placeholder-art > span { background: var(--card); border-color: var(--background); color: var(--muted-foreground); }
+.primary-button { background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius); }
+.primary-button:hover { background: var(--purple-dark); }
+.login-page { background: radial-gradient(ellipse at 50% 8%, color-mix(in oklab, var(--primary) 13%, transparent), transparent 42%), var(--background); }
+.login-card { box-shadow: 0 20px 60px var(--shadow-color); }
+.login-card h1, .placeholder-page h1, .not-found h1, .welcome-row h1 { color: var(--foreground); }
+.account-copy strong { color: var(--foreground); }
+.account-copy small, .login-foot, .login-disclaimer { color: var(--muted-foreground); }
+.account-arrow, .stat-arrow { color: var(--muted-foreground); }
+.online-pill { background: var(--secondary); }
+.icon-button { color: var(--muted-foreground); }
+.icon-button:hover { background: var(--secondary); }
+::selection { color: var(--primary-foreground); background: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

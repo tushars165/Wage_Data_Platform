@@ -1,0 +1,134 @@
+/* Shared workflow components: quality checks, notifications, review, gap cost and action plans. Tokens only, so dark mode follows. */
+
+/* Quality checks */
+.quality-checks { display: grid; gap: 10px; }
+.quality-intro { margin: 0; color: var(--muted-foreground); font-size: 13px; }
+.quality-clear, .quality-summary { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; font-weight: 700; }
+.quality-clear { color: var(--success); }
+.quality-summary { color: var(--warning); }
+.quality-summary.has-errors { color: var(--danger, var(--destructive)); }
+.quality-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.quality-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--border); border-left-width: 3px; border-radius: var(--radius); background: var(--card); }
+.quality-item.warning { border-left-color: var(--warning); }
+.quality-item.warning > svg { color: var(--warning); }
+.quality-item.error { border-left-color: var(--danger, var(--destructive)); }
+.quality-item.error > svg { color: var(--danger, var(--destructive)); }
+.quality-item > svg { flex: none; margin-top: 2px; }
+.quality-item div { display: grid; gap: 2px; min-width: 0; }
+.quality-item strong { font-size: 13px; color: var(--foreground); }
+.quality-item span { font-size: 12px; color: var(--muted-foreground); line-height: 1.45; }
+
+/* Notifications */
+.notify-wrap { position: relative; }
+.notify-button { position: relative; }
+.notify-badge { position: absolute; top: 3px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--danger, var(--destructive)); color: #fff; font-size: 10px; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px var(--card); }
+.notify-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(370px, calc(100vw - 32px)); max-height: min(520px, 75vh); display: flex; flex-direction: column; background: var(--popover); color: var(--popover-foreground); border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); box-shadow: 0 18px 50px rgb(15 23 42 / 18%); z-index: 30; overflow: hidden; }
+.notify-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.notify-head strong { font-size: 14px; }
+.notify-mark { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; color: var(--primary); font: 700 12px var(--font-body); cursor: pointer; padding: 4px; }
+.notify-empty { margin: 0; padding: 26px 16px; text-align: center; color: var(--muted-foreground); font-size: 13px; }
+.notify-list { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; }
+.notify-item a { display: flex; gap: 10px; padding: 10px 14px; color: inherit; text-decoration: none; }
+.notify-item a:hover, .notify-item a:focus-visible { background: var(--secondary); outline: none; }
+.notify-dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--border); }
+.notify-item.unread .notify-dot { background: var(--primary); }
+.notify-item.unread.tone-danger .notify-dot { background: var(--danger, var(--destructive)); }
+.notify-item.unread.tone-warning .notify-dot { background: var(--warning); }
+.notify-item.unread.tone-success .notify-dot { background: var(--success); }
+.notify-copy { display: grid; gap: 2px; min-width: 0; }
+.notify-copy strong { font-size: 13px; }
+.notify-item:not(.unread) .notify-copy strong { font-weight: 600; color: var(--muted-foreground); }
+.notify-copy span { font-size: 12px; color: var(--muted-foreground); line-height: 1.4; overflow-wrap: anywhere; }
+.notify-copy small { font-size: 11px; color: var(--muted-foreground); }
+
+/* Review (admin report detail) and the supplier's returned-report notice */
+.review-card textarea, .plans-form textarea, .plans-form input, .plans-form select, .plans-steps input, .plans-new-select { width: 100%; border: 1px solid var(--input, var(--border)); border-radius: var(--radius); background: var(--card); color: var(--foreground); font: 13px var(--font-body); padding: 8px 10px; }
+.review-card textarea { resize: vertical; min-height: 84px; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.review-error { margin: 8px 0 0; color: var(--danger, var(--destructive)); font-size: 12px; font-weight: 600; }
+.review-last { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--radius); background: var(--secondary); font-size: 13px; margin-bottom: 12px; }
+.review-last small { color: var(--muted-foreground); font-size: 12px; }
+.review-banner { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 16px; border: 1px solid var(--border); border-left: 4px solid var(--danger, var(--destructive)); border-radius: var(--radius); background: var(--card); }
+.review-banner > svg { flex: none; color: var(--danger, var(--destructive)); margin-top: 2px; }
+.review-banner strong { display: block; font-size: 14px; margin-bottom: 3px; }
+.review-banner p { margin: 0; font-size: 13px; color: var(--foreground); white-space: pre-wrap; }
+.review-banner small { display: block; margin-top: 5px; color: var(--muted-foreground); font-size: 12px; }
+.danger, html body .secondary-button.danger { color: var(--danger, var(--destructive)); }
+
+/* Gap cost and action plans */
+.plans-workspace { display: grid; gap: 18px; }
+.plans-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.plans-kpi { display: grid; gap: 4px; align-content: start; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); box-shadow: var(--card-shadow, none); }
+.plans-kpi > span:not(.plans-kpi-icon) { font-size: 12px; font-weight: 700; color: var(--muted-foreground); }
+.plans-kpi strong { font-size: 22px; font-weight: 800; color: var(--heading, var(--foreground)); }
+.plans-kpi strong small { font-size: 13px; font-weight: 600; color: var(--muted-foreground); }
+.plans-kpi > small { font-size: 12px; color: var(--muted-foreground); }
+.plans-kpi-costs { display: grid; gap: 2px; }
+.plans-kpi-costs strong { font-size: 17px; }
+.plans-kpi-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; margin-bottom: 6px; }
+.plans-kpi-icon.rose { color: var(--danger, var(--destructive)); background: color-mix(in srgb, var(--danger, var(--destructive)) 12%, transparent); }
+.plans-kpi-icon.amber { color: var(--warning); background: color-mix(in srgb, var(--warning) 14%, transparent); }
+.plans-kpi-icon.blue { color: var(--primary); background: var(--primary-soft); }
+.plans-kpi-icon.green { color: var(--success); background: color-mix(in srgb, var(--success) 13%, transparent); }
+.plans-card { background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); padding: 18px; box-shadow: var(--card-shadow, none); min-width: 0; }
+.plans-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.plans-card-head h2 { margin: 0 0 3px; font-size: 16px; }
+.plans-card-head p { margin: 0; font-size: 13px; color: var(--muted-foreground); }
+.plans-toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted-foreground); cursor: pointer; }
+.plans-table-wrap { overflow-x: auto; }
+.plans-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.plans-table th { text-align: left; font-size: 12px; color: var(--muted-foreground); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.plans-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.plans-table td small { display: block; color: var(--muted-foreground); font-size: 12px; margin-top: 2px; }
+.plans-table .num { text-align: right; white-space: nowrap; }
+.plans-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--secondary); color: var(--secondary-foreground, var(--foreground)); }
+.plans-pill.below, .plans-pill.late { background: color-mix(in srgb, var(--danger, var(--destructive)) 13%, transparent); color: var(--danger, var(--destructive)); }
+.plans-pill.near, .plans-pill.plan-in-progress { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
+.plans-pill.above, .plans-pill.plan-done { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); }
+.plans-pill.plan-open { background: var(--primary-soft); color: var(--primary); }
+.plans-link { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; color: var(--primary); font: 700 13px var(--font-body); cursor: pointer; }
+.plans-link:hover { text-decoration: underline; }
+.plans-muted { color: var(--muted-foreground); font-size: 13px; }
+.plans-note { margin: 12px 0 0; font-size: 12px; color: var(--muted-foreground); }
+.plans-new-select { width: auto; min-width: 210px; }
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.plans-item { display: grid; gap: 6px; text-align: left; padding: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); color: var(--foreground); font: inherit; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.plans-item:hover, .plans-item.active { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.plans-item strong { font-size: 14px; }
+.plans-item small { font-size: 12px; color: var(--muted-foreground); }
+.plans-item-top { display: flex; gap: 6px; flex-wrap: wrap; }
+.plans-progress { height: 6px; border-radius: 3px; background: var(--secondary); overflow: hidden; }
+.plans-progress i { display: block; height: 100%; background: var(--success); border-radius: 3px; }
+.plans-item-foot { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted-foreground); }
+.plans-item-foot span { margin-left: auto; }
+.plans-editor { border-color: var(--primary); }
+.plans-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.plans-field { display: grid; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted-foreground); }
+.plans-field.wide { grid-column: 1 / -1; }
+.plans-steps-title { font-size: 14px; margin: 18px 0 8px; }
+.plans-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.plans-steps li { display: grid; grid-template-columns: auto minmax(0, 2.2fr) minmax(0, 1fr) 150px auto; gap: 8px; align-items: center; }
+.plans-steps li.done .plans-step-text { text-decoration: line-through; color: var(--muted-foreground); }
+.plans-check input { width: 17px; height: 17px; accent-color: var(--success); }
+.plans-error { color: var(--danger, var(--destructive)); font-size: 13px; font-weight: 600; margin: 12px 0 0; }
+.plans-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.plans-spacer { flex: 1; }
+
+@media (max-width: 1000px) { .plans-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .plans-kpis, .plans-form { grid-template-columns: 1fr; }
+  .plans-steps li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .plans-step-owner, .plans-step-date { grid-column: 2 / 3; }
+  .plans-new-select { width: 100%; }
+}
+
+/* Review statuses: submitted = waiting for review, approved = final. */
+html body .admin-status.approved, html body .supplier-status.status-approved { color: #02a085; background: color-mix(in srgb, var(--success) 15%, transparent); font-weight: 700; }
+html body .admin-status.submitted, html body .supplier-status.status-submitted { color: var(--primary); background: var(--primary-soft); }
+html body .admin-kpi-icon.cyan { color: var(--info, var(--primary)); background: color-mix(in srgb, var(--info, var(--primary)) 12%, transparent); }
+html body .admin-kpi-icon.rose { color: var(--danger, var(--destructive)); background: color-mix(in srgb, var(--danger, var(--destructive)) 12%, transparent); }
+.wizard-quality { margin-bottom: 18px; }
+.wizard-quality h3 { font-size: 14px; margin: 0 0 8px; }
+.review-approved-note { margin: 0; color: var(--muted-foreground); font-style: italic; }
+.review-body { padding: 4px 20px 18px; }
+.review-body > textarea { display: block; }

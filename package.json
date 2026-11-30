@@ -1,0 +1,58 @@
+{
+  "name": "supplier-wage-data-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "PGLITE_DIR=memory:// NODE_ENV=test CRON_SECRET=test-cron-secret tsx --test --test-concurrency=1 server/test/*.test.ts src/**/*.test.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local server/scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local server/scripts/seed.ts",
+    "vercel-build": "tsx server/scripts/migrate.ts && next build",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/modifiers": "^9.0.0",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@hookform/resolvers": "^5.2.2",
+    "drizzle-orm": "^0.45.4",
+    "exceljs": "^4.4.0",
+    "flag-icons": "^7.6.0",
+    "i18n-iso-countries": "^7.14.0",
+    "i18next": "^23.16.8",
+    "lucide-react": "^0.468.0",
+    "next": "^16.4.6",
+    "nodemailer": "^10.6.0",
+    "pg": "^8.23.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.2",
+    "react-i18next": "^15.2.0",
+    "react-phone-number-input": "^3.4.18",
+    "react-router-dom": "^7.1.1",
+    "react-select": "^5.10.2",
+    "recharts": "^2.15.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^22.20.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.3",
+    "@types/react-dom": "^19.0.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "~5.7.2"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

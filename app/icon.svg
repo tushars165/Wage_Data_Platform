@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Wage Data Platform</title>
+  <!-- Pay bars measured against a living-wage benchmark line: below, near and above. -->
+  <rect width="64" height="64" rx="14" fill="#236dc9"/>
+  <rect x="13.5" y="36" width="9" height="14" rx="2.5" fill="#ffffff"/>
+  <rect x="27.5" y="27" width="9" height="23" rx="2.5" fill="#ffffff"/>
+  <rect x="41.5" y="16" width="9" height="34" rx="2.5" fill="#ffffff"/>
+  <line x1="9" y1="31" x2="55" y2="31" stroke="#8ff0d8" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,10 @@
+export { AdminDashboardPage } from './pages/AdminDashboardPage';
+export { AdminSuppliersPage } from './pages/AdminSuppliersPage';
+export { AdminFacilitiesPage } from './pages/AdminFacilitiesPage';
+export { AdminCyclesPage } from './pages/AdminCyclesPage';
+export { AdminUsersPage } from './pages/AdminUsersPage';
+export { AdminRolesPage } from './pages/AdminRolesPage';
+export { AdminReportsPage } from './pages/AdminReportsPage';
+export { AdminAnalyticsPage } from './pages/AdminAnalyticsPage';
+export { AdminActivityPage } from './pages/AdminActivityPage';
+export const adminPortalRoot = '/admin';
